@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saved bookmarks</title><link rel="stylesheet" href="library.css"></head>
+<body>
+<header>
+  <h1>Saved bookmarks <small id="count"></small></h1>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search text, @handle, name…" title="Type from:handle to see everything from one account" aria-label="Search">
+    <select id="filter" aria-label="Filter">
+      <option value="all">Everything</option>
+      <option value="gone">No longer on X</option>
+      <option value="media">Has images or video</option>
+      <option value="untagged">Untagged</option>
+    </select>
+    <select id="sortby" aria-label="Sort"><option value="posted">Newest posted first</option><option value="saved">Recently saved first</option></select>
+    <select id="acct" aria-label="Account"><option value="">All accounts</option></select>
+    <input id="tagf" type="search" list="alltags" placeholder="Tag(s), comma-separated" title="Several tags separated by commas show only tweets that have all of them" aria-label="Filter by tag">
+    <datalist id="alltags"></datalist>
+    <button id="tagsBtn">Tags…</button>
+    <button id="expJson">Export JSON</button>
+    <button id="updFolder">Update backup folder</button>
+    <button id="chgFolder">Change folder…</button>
+    <button id="expFolder">Export full backup to Downloads</button>
+    <button id="impFolder">Import backup folder</button>
+    <button id="impJson">Import JSON only</button>
+    <input id="fileFolder" type="file" webkitdirectory hidden>
+    <input id="fileJson" type="file" accept=".json,application/json" hidden>
+  </div>
+  <p id="status" class="status"></p>
+  <div class="bulk"><span id="bulkinfo"></span>
+    <button id="bulkAdd">Add a tag to these…</button>
+    <button id="bulkRemove">Remove a tag from these…</button>
+    <button id="bulkUndo" hidden></button></div>
+</header>
+<dialog id="tagdlg"><div class="dlg">
+  <div class="dlghead"><h2>Tags</h2><button id="tagclose">Close</button></div>
+  <div class="dlgtools"><input id="tagsearch" type="search" placeholder="Search tags…" aria-label="Search tags">
+    <select id="tagsort" aria-label="Sort"><option value="count">Most used</option><option value="az">A–Z</option></select>
+    <label class="addbox"><input type="checkbox" id="tagadd"> Add to filter</label></div>
+  <div class="dlgtools"><button id="tagMoveSel" disabled>Move selected to group…</button><button id="tagMoveShown" disabled>Move all shown to group…</button></div>
+  <div class="dlgsum" id="tagsummary"></div>
+  <ul id="taglistbox"></ul>
+</div></dialog>
+<main id="grid"></main>
+<div class="more"><button id="more" hidden>Show more</button></div>
+<script type="module" src="library.js"></script>
+</body></html>
